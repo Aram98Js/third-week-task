@@ -1,0 +1,432 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+@mixin flexPosition(){
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+html{
+    scroll-behavior: smooth;
+}
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg, #667eea, #764ba2);
+
+  section{
+    @include flexPosition();
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+    .project{
+        @include flexPosition();
+        width: 100%;
+        height: 100%;
+        &.__one{
+            .quiz-container {
+    width: 100%;
+    @include flexPosition();
+    flex-direction: column;
+    gap: 15px;
+  max-width: 600px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+.quiz-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.question {
+        width: 100%;
+  margin-bottom: 20px;
+  .option {
+  display: block;
+  background: #f1f3f6;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+  &.right{
+    color: #fff;
+    background-color: green;
+animation: left-right-shaking 1s;
+ @keyframes left-right-shaking {
+  0% { transform: translateX(0px); }
+  25% { transform: translateX(5px); }
+  50% { transform: translateX(0px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0px); }
+}
+
+  
+  }
+  &.wrong{
+    color: #fff;
+    background-color: #f00;
+    animation:tilt-shaking 1s;
+     @keyframes tilt-shaking {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(1deg); }
+  50% { transform: rotate(0deg); }
+  75% { transform: rotate(-1deg); }
+  100% { transform: rotate(0deg); }
+}
+  }
+  &.rightActive{
+    color: #fff;
+     background-color: rgb(23, 203, 23);
+  }
+  &.default{
+    opacity: 0.5;
+    pointer-events: none;
+  }
+}
+
+
+
+
+}
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #667eea;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.99, 0.29, 0.12, 0.99);
+  &:hover {
+  transform: scale(0.9);
+}
+&.disabled{
+    opacity: 0.8;
+     pointer-events: none;
+}
+}
+}
+        }
+        &.__two{
+            width: 100%;
+            height: 100%;
+            background-color: #fff;
+                @include flexPosition();
+                .slider-container{
+                    width: 100%;
+                    @include flexPosition();
+                    position: relative;
+                
+                    button{
+                        padding: 15px;
+                        position: absolute;
+                        z-index: 1;
+                        border-radius: 50%;
+                        border: none;
+                        background-color: burlywood;
+                        transition: all 0.5s ease;
+                        cursor: pointer;
+                        &:first-child{
+                            left: 15px;
+                            &:hover{
+                                left: 5px;
+                            }
+                        }
+                        &:last-child{
+                            right: 15px;
+                            &:hover{
+                                right: 5px;
+                            }
+                        }
+                    }
+                    .imgBlock{
+                        width: 100%;
+                        height: 650px;
+                
+                        position: relative;
+                        .sliderImg{
+                            width: 100%;
+                            height: 100%;
+                            object-fit: cover;
+                               opacity: 1;
+                       transform: scale(1);
+                  transition: all 0.5s ease;
+                            &.fade-out{
+                                opacity: 0;
+    transform: scale(0.98);
+                            }
+                        }
+                        .dotBlock{
+                               width: 100%;
+                            @include flexPosition();
+                            gap: 15px;
+                           
+                            position: absolute;
+                            bottom: 20px;
+                            .dot{
+                                border-radius: 50%;
+                                width: 20px;
+                                height: 20px;
+                                background-color: #cbc6d1;
+                                cursor: pointer;
+                                transition: all 0.5s ease;
+                                &.dotActive{
+                                    background-color: rgb(241, 31, 31);
+                                }
+                            }
+                        }
+                    }
+                }
+        }
+        &.__three{
+            width: 100%;
+            @include flexPosition();
+            justify-content: flex-start;
+            padding: 15px;
+            gap: 15px;
+            .leftSide{
+            width: auto;
+             @include flexPosition();
+             flex-direction: column;
+             gap: 15px;
+             button{
+                width: 100%;
+                padding: 20px 10px;
+                transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+                border: none;
+                &.tabActive{
+                    transform: scale(1.1);
+                }
+             }
+            }
+            .rightSide{
+                 width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+    border: #fff;
+                .tabContent{
+            height: 100%; 
+            @include flexPosition();
+             align-items: flex-end;
+             transition: all 1s ease;
+             opacity: 0;
+             transform: scale(0);
+
+             &.tabContActive{
+                opacity: 1;
+                transform: scale(1);
+             }
+                }
+            }
+        }
+    }
+  }
+}
+
+
+.option input {
+  margin-right: 10px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #667eea;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: #5a67d8;
+}
+
+.modal{
+width: 450px;
+    height: 300px;
+    @include flexPosition();
+    flex-direction: column;
+    gap: 45px;
+    background-image: url(https://i.pinimg.com/originals/a6/53/12/a653125902cbc01ad4f1198d33aadfc6.gif);
+    background-repeat: no-repeat;
+    background-size: cover;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    visibility: hidden;
+    opacity: 0;
+    .restartBtn{
+        padding: 15px;
+        border: none;
+   transition: all 0.5s ease;
+&:hover{
+    background-color: green;
+    color: #fff;
+            animation: left-right-shaking 1s;
+        
+ @keyframes left-right-shaking {
+  0% { transform: scale(1); }
+  25% { transform: scale(1.2px); }
+  50% { transform: scale(1px); }
+  75% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+}
+
+    }
+    &.active{
+    opacity: 1;
+    visibility: visible;
+}
+}
+
+.__two{
+    @include flexPosition();
+
+}
+
+.NavigationBar{
+    width: 20%;
+    height: 100vh;
+    background-color: #cbc6d1;
+    position: fixed;
+    z-index: 2;
+    left: -350px;
+    @include flexPosition();
+     transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+     .closeBtn{
+        padding: 15px;
+     }
+    ol{
+        width: 100%;
+        @include flexPosition();
+        list-style-type: none;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        li{ 
+            width: 100%;
+            @include flexPosition();
+            border: solid;
+            border-radius: 15px;
+            a{
+                @include flexPosition();
+                color: #000;
+                padding: 15px;
+                text-decoration: none;
+                position: relative;
+                width: 100%;
+               height: 100%;
+              overflow: hidden;
+               
+                &::before{
+                    content: "";
+                    position: absolute;
+                    top: 0;
+                    left: 0 ;
+                    width: 10px;
+                    height: 100%;
+                    transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+                    background-color: #72667d7f;
+                    color: #fff;
+                    transform: skewX(45deg);
+                }
+              span{
+                transition: all 0.5s;
+                transform: translateX(0px);
+                opacity: 0;
+                visibility: hidden;
+            
+              }
+             &:hover{
+                &::before{
+                    left: 95%;
+                }
+                span{
+                     opacity: 1;
+                visibility: visible;
+                   
+                    transform: translateX(15px);
+                }
+             }
+            }
+        }
+    }
+    &.active{
+left: 0;
+    }
+}
+
+.hamburgerButton{
+    position: fixed;
+    width: 45px;
+    height: 45px;
+    border: solid;
+  @include flexPosition();
+  top: 15px;
+  right: 15px;
+  overflow: hidden;
+  z-index: 2;
+  cursor: pointer;
+  .iconBlock{
+    width: 100%;
+    height: 100%;
+    @include flexPosition();
+    flex-direction: column;
+    font-size: 30px;
+    position: absolute;
+    gap: 10px;
+    top: 20px;
+      transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  }
+    &.open{
+           .iconBlock{
+             top: -20px;
+           }
+      }
+}
+
+
+
+@media screen and (max-width: 991px){
+
+
+    body{
+ .NavigationBar{
+    width: 60%;
+    left: 100%;
+   }
+   section{
+    .project{
+        &.__three{
+            flex-direction: column;
+            width: 100%;
+            background-color: #e1ea66;
+            .leftSide{
+            flex-direction: row;
+          
+            button{
+                padding: 20px;
+            }
+            }
+        }
+    }
+   }
+    }
+  
+
+   
+}

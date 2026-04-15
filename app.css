@@ -1,0 +1,455 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(145deg, #667eea, #764ba2);
+}
+body section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  flex-direction: column;
+}
+body section .project {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+body section .project.__one .quiz-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 600px;
+  margin: 50px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+body section .project.__one .quiz-container .quiz-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+body section .project.__one .quiz-container .question {
+  width: 100%;
+  margin-bottom: 20px;
+}
+body section .project.__one .quiz-container .question .option {
+  display: block;
+  background: #f1f3f6;
+  padding: 10px;
+  border-radius: 8px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+body section .project.__one .quiz-container .question .option.right {
+  color: #fff;
+  background-color: green;
+  animation: left-right-shaking 1s;
+}
+@keyframes left-right-shaking {
+  0% {
+    transform: translateX(0px);
+  }
+  25% {
+    transform: translateX(5px);
+  }
+  50% {
+    transform: translateX(0px);
+  }
+  75% {
+    transform: translateX(-5px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+body section .project.__one .quiz-container .question .option.wrong {
+  color: #fff;
+  background-color: #f00;
+  animation: tilt-shaking 1s;
+}
+@keyframes tilt-shaking {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(1deg);
+  }
+  50% {
+    transform: rotate(0deg);
+  }
+  75% {
+    transform: rotate(-1deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+body section .project.__one .quiz-container .question .option.rightActive {
+  color: #fff;
+  background-color: rgb(23, 203, 23);
+}
+body section .project.__one .quiz-container .question .option.default {
+  opacity: 0.5;
+  pointer-events: none;
+}
+body section .project.__one .quiz-container .submit-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #667eea;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.99, 0.29, 0.12, 0.99);
+}
+body section .project.__one .quiz-container .submit-btn:hover {
+  transform: scale(0.9);
+}
+body section .project.__one .quiz-container .submit-btn.disabled {
+  opacity: 0.8;
+  pointer-events: none;
+}
+body section .project.__two {
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+body section .project.__two .slider-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+body section .project.__two .slider-container button {
+  padding: 15px;
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  border: none;
+  background-color: burlywood;
+  transition: all 0.5s ease;
+  cursor: pointer;
+}
+body section .project.__two .slider-container button:first-child {
+  left: 15px;
+}
+body section .project.__two .slider-container button:first-child:hover {
+  left: 5px;
+}
+body section .project.__two .slider-container button:last-child {
+  right: 15px;
+}
+body section .project.__two .slider-container button:last-child:hover {
+  right: 5px;
+}
+body section .project.__two .slider-container .imgBlock {
+  width: 100%;
+  height: 650px;
+  position: relative;
+}
+body section .project.__two .slider-container .imgBlock .sliderImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 1;
+  transform: scale(1);
+  transition: all 0.5s ease;
+}
+body section .project.__two .slider-container .imgBlock .sliderImg.fade-out {
+  opacity: 0;
+  transform: scale(0.98);
+}
+body section .project.__two .slider-container .imgBlock .dotBlock {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  position: absolute;
+  bottom: 20px;
+}
+body section .project.__two .slider-container .imgBlock .dotBlock .dot {
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  background-color: #cbc6d1;
+  cursor: pointer;
+  transition: all 0.5s ease;
+}
+body section .project.__two .slider-container .imgBlock .dotBlock .dot.dotActive {
+  background-color: rgb(241, 31, 31);
+}
+body section .project.__three {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 15px;
+  gap: 15px;
+}
+body section .project.__three .leftSide {
+  width: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 15px;
+}
+body section .project.__three .leftSide button {
+  width: 100%;
+  padding: 20px 10px;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  border: none;
+}
+body section .project.__three .leftSide button.tabActive {
+  transform: scale(1.1);
+}
+body section .project.__three .rightSide {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 15px;
+  border: #fff;
+}
+body section .project.__three .rightSide .tabContent {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-items: flex-end;
+  transition: all 1s ease;
+  opacity: 0;
+  transform: scale(0);
+}
+body section .project.__three .rightSide .tabContent.tabContActive {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.option input {
+  margin-right: 10px;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #667eea;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: #5a67d8;
+}
+
+.modal {
+  width: 450px;
+  height: 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 45px;
+  background-image: url(https://i.pinimg.com/originals/a6/53/12/a653125902cbc01ad4f1198d33aadfc6.gif);
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  visibility: hidden;
+  opacity: 0;
+}
+.modal .restartBtn {
+  padding: 15px;
+  border: none;
+  transition: all 0.5s ease;
+}
+.modal .restartBtn:hover {
+  background-color: green;
+  color: #fff;
+  animation: left-right-shaking 1s;
+}
+@keyframes left-right-shaking {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2px);
+  }
+  50% {
+    transform: scale(1px);
+  }
+  75% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.__two {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.NavigationBar {
+  width: 20%;
+  height: 100vh;
+  background-color: #cbc6d1;
+  position: fixed;
+  z-index: 2;
+  left: -350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+.NavigationBar .closeBtn {
+  padding: 15px;
+}
+.NavigationBar ol {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  list-style-type: none;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 15px;
+}
+.NavigationBar ol li {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: solid;
+  border-radius: 15px;
+}
+.NavigationBar ol li a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #000;
+  padding: 15px;
+  text-decoration: none;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.NavigationBar ol li a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 100%;
+  transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  background-color: rgba(114, 102, 125, 0.4980392157);
+  color: #fff;
+  transform: skewX(45deg);
+}
+.NavigationBar ol li a span {
+  transition: all 0.5s;
+  transform: translateX(0px);
+  opacity: 0;
+  visibility: hidden;
+}
+.NavigationBar ol li a:hover::before {
+  left: 95%;
+}
+.NavigationBar ol li a:hover span {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(15px);
+}
+.NavigationBar.active {
+  left: 0;
+}
+
+.hamburgerButton {
+  position: fixed;
+  width: 45px;
+  height: 45px;
+  border: solid;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  top: 15px;
+  right: 15px;
+  overflow: hidden;
+  z-index: 2;
+  cursor: pointer;
+}
+.hamburgerButton .iconBlock {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-size: 30px;
+  position: absolute;
+  gap: 10px;
+  top: 20px;
+  transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+}
+.hamburgerButton.open .iconBlock {
+  top: -20px;
+}
+
+@media screen and (max-width: 991px) {
+  body .NavigationBar {
+    width: 60%;
+    left: 100%;
+  }
+  body section .project.__three {
+    flex-direction: column;
+    width: 100%;
+    background-color: #e1ea66;
+  }
+  body section .project.__three .leftSide {
+    flex-direction: row;
+  }
+  body section .project.__three .leftSide button {
+    padding: 20px;
+  }
+}
+
+/*# sourceMappingURL=app.css.map */

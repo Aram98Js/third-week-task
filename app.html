@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script type="module" defer src="js/answerQuestion.js"></script>
+    <script defer src="js/slider.js"></script>
+    <script defer src="js/tabContent.js"></script>
+    <script defer src="js/NavbarOPen.js"></script>
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+  <div class="hamburgerButton">
+    <div class="iconBlock">
+      <i class="fa-solid fa-bars"></i>
+      <i class="fa-solid fa-xmark"></i>
+    </div>
+  </div>
+    <div class="NavigationBar">
+       <ol>
+        <li><a href="#quizProject">Project One
+          <span><i class="fa-solid fa-angle-right"></i></span>
+        </a>
+      </li>
+        <li><a href="#sliderProject">Project Two
+           <span><i class="fa-solid fa-angle-right"></i></span>
+        </a>
+      </li>
+        <li>
+          <a href="#tabContentProject">Project Three
+ <span><i class="fa-solid fa-angle-right"></i></span>
+          </a>
+        </li>
+       </ol>
+    </div>
+   <section>
+     <div id="quizProject" class="project __one">
+<div class="quiz-container">
+  <button class="submit-btn">Next</button>
+  <span id="point"></span>
+</div>
+
+
+     </div>
+     <div id="sliderProject" class="project __two">
+      
+        <div class="slider-container">
+            <button class="Prev"><i class="fa-solid fa-angle-left"></i></button>
+            <div class="imgBlock">
+                <img class="sliderImg" src="" alt="">
+            </div>
+            <button class="Next"><i class="fa-solid fa-angle-right"></i></button>
+        </div>
+
+     </div>
+     <div id="tabContentProject" class="project __three">
+       <div class="leftSide">
+         <button data-index="0">Overview</button>
+         <button data-index="1">Info</button>
+         <button data-index="2">Contact</button>
+       </div>
+       <div class="rightSide">
+    
+       </div>
+     </div>
+   </section>
+</body>
+</html>
